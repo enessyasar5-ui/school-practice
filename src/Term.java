@@ -7,51 +7,38 @@ public class Term {
         this.power = power;
     }
 
-    public String toString() {
-        String st = " ";
-        if (coeff == 0) {
-            return st;
-        }
-        if (coeff == 1) {
-            return "x^" + power;
-        }
-        if (coeff < 0) {
-            return st += "-";
-        }
-        if (power == 1) {
-            return st += coeff + "x";
-        }
-        if (power == 0) {
-            return st += coeff;
-        } else {
-            st += "x^";
-            return coeff + st + power;
-        }
-    }
-
     public boolean addd(Term other) {
         if (power == other.power) {
             coeff += other.coeff;
-
         }
         return power == other.power;
     }
-    public void derivative(Term term){
-        if(power==0){
-            term.toString();
+
+    @Override
+    public String toString() {
+        if (coeff == 0) {
+            return "";
         }
-        if (power==1){
-            term.power=0;
-            term.toString();
+        String coeffText = formatNumber(coeff);
+        if (power == 0) {
+            return coeffText;
         }
-        if (power==-1){
-            term.coeff*=-1;
-            term.toString();
+        if (coeff == 1) {
+            return power == 1 ? "x" : "x^" + power;
         }
-        if(power<-1 || power>1){
-            term.coeff*= term.power;
-            term.power--;
-            term.toString();
+        if (coeff == -1) {
+            return power == 1 ? "-x" : "-x^" + power;
         }
+        if (power == 1) {
+            return coeffText + "x";
+        }
+        return coeffText + "x^" + power;
+    }
+
+    private String formatNumber(double value) {
+        if (value == (long) value) {
+            return Long.toString((long) value);
+        }
+        return Double.toString(value);
     }
 }
