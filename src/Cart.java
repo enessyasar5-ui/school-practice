@@ -1,33 +1,29 @@
 public class Cart {
-    public static int Max=10;
-    Item[] arr= new Item[Max];
+    public static final int MAX = 10;
+
+    Item[] arr = new Item[MAX];
     int Start;
+
     public boolean control(Item newItem) {
-        if (Start >= Max) {
-            System.out.println("sepet_dolu");
+        if (Start >= MAX) {
+            System.out.println("Sepet dolu.");
             return false;
         }
-        else {
-            for (int i = 0; i < Start; i++) {
-                if (newItem.isSame(arr[i])) {
-                    System.out.println("aynı urun ındırımı uygulandı");
-                    arr[i].Dis(0.10);
-                    return true;
-                }
+        for (int i = 0; i < Start; i++) {
+            if (newItem.isSame(arr[i])) {
+                System.out.println("Ayni urun bulundu, indirim uygulandi.");
+                arr[i].Dis(0.10);
+                return false;
             }
-            return true;
         }
+        return true;
     }
-    public void add(Item newItem) {
 
+    public void add(Item newItem) {
         if (control(newItem)) {
             arr[Start] = newItem;
             Start++;
-
-            System.out.println("urun eklendi");
+            System.out.println("Urun eklendi.");
         }
     }
-
-
-
 }
