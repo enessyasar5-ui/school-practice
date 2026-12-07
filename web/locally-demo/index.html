@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Locally — Explore More. Spend Less.</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root {
+    --blue: #2B3FF0;
+    --navy: #0D1340;
+    --purple: #5B4FE8;
+    --grad: linear-gradient(135deg, #2B3FF0, #5B4FE8);
+    --white: #ffffff;
+    --gray: #F4F6FF;
+    --text: #1a1a2e;
+    --muted: #6b7280;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'DM Sans', sans-serif; background: #fff; color: var(--text); overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(255,255,255,0.95); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(43,63,240,0.1);
+    padding: 0 6%; display: flex; align-items: center; justify-content: space-between; height: 64px;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 8px; }
+  .logo-icon { width: 34px; height: 34px; border-radius: 10px; background: var(--grad); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .nav-logo span { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 22px; color: var(--blue); }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a { font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: none; transition: color .2s; }
+  .nav-links a:hover { color: var(--blue); }
+  .nav-cta { background: var(--blue); color: #fff; padding: 10px 22px; border-radius: 100px; font-size: 14px; font-weight: 700; text-decoration: none; transition: all .2s; }
+  .nav-cta:hover { box-shadow: 0 6px 20px rgba(43,63,240,.35); transform: translateY(-1px); }
+
+  .hero { padding: 110px 6% 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; max-width: 1180px; margin: 0 auto; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(43,63,240,0.08); color: var(--blue); padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 800; margin-bottom: 20px; letter-spacing: .5px; }
+  .dot { width: 7px; height: 7px; background: var(--blue); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+  h1 { font-family: 'Nunito', sans-serif; font-size: clamp(34px,4.5vw,54px); font-weight: 900; line-height: 1.1; margin-bottom: 18px; }
+  h1 em { font-style: normal; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero-sub { font-size: 16px; color: var(--muted); line-height: 1.75; margin-bottom: 32px; }
+  .hero-btns { display: flex; gap: 12px; }
+  .btn-primary { background: var(--blue); color: #fff; padding: 13px 26px; border-radius: 100px; font-weight: 700; font-size: 14px; text-decoration: none; transition: all .25s; box-shadow: 0 4px 18px rgba(43,63,240,.3); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(43,63,240,.4); }
+  .btn-ghost { border: 2px solid rgba(43,63,240,.2); color: var(--blue); padding: 12px 24px; border-radius: 100px; font-weight: 700; font-size: 14px; text-decoration: none; transition: all .2s; }
+  .btn-ghost:hover { border-color: var(--blue); background: rgba(43,63,240,.04); }
+
+  .hero-visual { display: flex; align-items: flex-end; justify-content: center; gap: 12px; height: 500px; }
+  .phone { width: 158px; border-radius: 28px; border: 3px solid rgba(43,63,240,.15); box-shadow: 0 24px 60px rgba(43,63,240,.15); overflow: hidden; position: relative; animation: float 4s ease-in-out infinite; background: #fff; }
+  .phone.center { border-color: rgba(43,63,240,.4); box-shadow: 0 32px 80px rgba(43,63,240,.25); width: 172px; animation-delay: -.8s; }
+  .phone.side { opacity: .72; animation-delay: -2s; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+  .phone-inner { padding: 14px 10px; display: flex; flex-direction: column; gap: 7px; height: 380px; }
+  .ph-topbar { display: flex; align-items: center; justify-content: space-between; }
+  .ph-logo { font-family:'Nunito',sans-serif; font-weight:900; font-size:13px; color:var(--blue); }
+  .ph-bell { width:22px; height:22px; background:var(--gray); border-radius:50%; }
+  .ph-search { height:26px; background:#e8ecff; border-radius:100px; }
+  .ph-banner { height:68px; border-radius:12px; background:var(--grad); display:flex; flex-direction:column; justify-content:center; padding:10px 12px; }
+  .ph-banner-t { font-size:8px; color:rgba(255,255,255,.7); font-weight:600; }
+  .ph-banner-h { font-size:12px; color:#fff; font-weight:900; }
+  .ph-label { font-size:9px; font-weight:700; color:var(--text); }
+  .ph-cats { display:flex; gap:5px; }
+  .ph-cat { width:32px; height:32px; border-radius:10px; background:#e8ecff; display:flex; align-items:center; justify-content:center; font-size:13px; }
+  .ph-cards { display:flex; gap:5px; }
+  .ph-card { flex:1; height:56px; border-radius:10px; position:relative; overflow:hidden; }
+  .ph-card-bg { position:absolute; inset:0; }
+  .ph-card:nth-child(1) .ph-card-bg { background:linear-gradient(135deg,#ffd6c0,#ffb3a0); }
+  .ph-card:nth-child(2) .ph-card-bg { background:linear-gradient(135deg,#c0d6ff,#a0b3ff); }
+  .ph-card:nth-child(3) .ph-card-bg { background:linear-gradient(135deg,#c0ffd6,#a0ffb3); }
+  .ph-card-txt { position:absolute; bottom:5px; left:5px; font-size:7px; font-weight:800; color:rgba(0,0,0,.6); }
+  .ph-badge { position:absolute; top:4px; left:4px; background:rgba(255,255,255,.85); border-radius:4px; padding:1px 4px; font-size:6px; font-weight:800; color:var(--blue); }
+  .ph-tabs { display:flex; justify-content:space-around; border-top:1px solid #e8ecff; padding-top:8px; margin-top:auto; }
+  .ph-tab { display:flex; flex-direction:column; align-items:center; gap:2px; }
+  .ph-tab-icon { font-size:13px; }
+  .ph-tab-label { font-size:6px; color:var(--muted); }
+  .ph-tab.active .ph-tab-label { color:var(--blue); font-weight:700; }
+
+  .stats { background:var(--gray); padding:48px 6%; }
+  .stats-inner { max-width:1180px; margin:0 auto; display:flex; }
+  .stat { flex:1; text-align:center; padding:16px; border-right:1px solid rgba(43,63,240,.12); }
+  .stat:last-child { border-right:none; }
+  .stat-num { font-family:'Nunito',sans-serif; font-size:38px; font-weight:900; background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .stat-label { font-size:13px; color:var(--muted); margin-top:2px; font-weight:500; }
+
+  .features { padding:80px 6%; max-width:1180px; margin:0 auto; }
+  .section-tag { font-size:11px; font-weight:800; letter-spacing:2.5px; color:var(--blue); text-transform:uppercase; margin-bottom:10px; }
+  .section-h { font-family:'Nunito',sans-serif; font-size:clamp(26px,3.5vw,40px); font-weight:900; margin-bottom:44px; }
+  .features-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .feat-card { border:1.5px solid rgba(43,63,240,.1); border-radius:18px; padding:26px; transition:all .3s; }
+  .feat-card:hover { transform:translateY(-4px); box-shadow:0 18px 44px rgba(43,63,240,.1); border-color:rgba(43,63,240,.28); }
+  .feat-icon { width:44px; height:44px; border-radius:12px; background:var(--grad); display:flex; align-items:center; justify-content:center; font-size:20px; margin-bottom:16px; }
+  .feat-card h3 { font-family:'Nunito',sans-serif; font-size:16px; font-weight:800; margin-bottom:8px; }
+  .feat-card p { font-size:13px; color:var(--muted); line-height:1.7; }
+
+  .screens-section { background:var(--navy); padding:72px 6%; }
+  .screens-inner { max-width:1180px; margin:0 auto; }
+  .screens-inner h2 { font-family:'Nunito',sans-serif; font-size:clamp(24px,3.5vw,38px); font-weight:900; color:#fff; margin-bottom:8px; }
+  .screens-inner > p { color:rgba(255,255,255,.5); font-size:15px; margin-bottom:40px; }
+  .screens-row { display:flex; gap:18px; overflow-x:auto; padding-bottom:8px; }
+  .screens-row::-webkit-scrollbar { height:3px; }
+  .screens-row::-webkit-scrollbar-thumb { background:var(--blue); border-radius:3px; }
+  .sc-card { min-width:148px; border-radius:22px; overflow:hidden; flex-shrink:0; box-shadow:0 16px 50px rgba(0,0,0,.4); transition:transform .3s; background:#fff; }
+  .sc-card:hover { transform:translateY(-8px) scale(1.03); }
+  .sc-body { height:255px; padding:12px 10px; display:flex; flex-direction:column; gap:7px; }
+  .sc-title { font-family:'Nunito',sans-serif; font-weight:900; font-size:13px; color:var(--text); }
+  .sc-bar { height:20px; border-radius:6px; background:#e8ecff; }
+  .sc-row { display:flex; gap:5px; }
+  .sc-chip { height:20px; border-radius:100px; flex:1; background:#e8ecff; }
+  .sc-big { height:68px; border-radius:10px; }
+  .sc-med { height:40px; border-radius:8px; }
+  .sc-sm { height:28px; border-radius:7px; background:#f5f5f5; }
+  .sc-home .sc-big { background:var(--grad); } .sc-home .sc-chip:first-child { background:var(--blue); } .sc-home .sc-med { background:#f0f2ff; }
+  .sc-explore .sc-big { background:linear-gradient(135deg,#ffecd2,#fcb69f); } .sc-explore .sc-chip:first-child { background:var(--blue); } .sc-explore .sc-med { background:linear-gradient(135deg,#a8edea,#fed6e3); }
+  .sc-deals .sc-big { background:linear-gradient(135deg,#f093fb,#f5576c); } .sc-deals .sc-chip { background:#ffe0e6; } .sc-deals .sc-chip:first-child { background:#f5576c; } .sc-deals .sc-med { background:#fff0f0; }
+  .sc-flights .sc-big { background:linear-gradient(135deg,#43e97b,#38f9d7); } .sc-flights .sc-chip { background:#e0fff5; } .sc-flights .sc-med { background:#f0fffe; }
+  .sc-profile .sc-bar { background:var(--grad); } .sc-profile .sc-big { background:#f0f2ff; } .sc-profile .sc-med { background:#f5f5f5; }
+  .sc-label { background:rgba(255,255,255,.07); color:rgba(255,255,255,.7); text-align:center; padding:9px; font-size:11px; font-weight:800; letter-spacing:1px; }
+
+  .qr-section { padding:80px 6%; max-width:1180px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+  .qr-text h2 { font-family:'Nunito',sans-serif; font-size:clamp(26px,3.5vw,40px); font-weight:900; margin-bottom:14px; }
+  .qr-text p { font-size:15px; color:var(--muted); line-height:1.75; margin-bottom:28px; }
+  .steps { display:flex; flex-direction:column; gap:12px; }
+  .step { display:flex; align-items:center; gap:12px; font-size:14px; color:var(--muted); }
+  .step-num { width:28px; height:28px; border-radius:8px; background:var(--grad); color:#fff; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; flex-shrink:0; }
+  .qr-box { background:#fff; border:2px solid rgba(43,63,240,.15); border-radius:24px; padding:32px; text-align:center; box-shadow:0 20px 60px rgba(43,63,240,.1); }
+  .qr-box h3 { font-family:'Nunito',sans-serif; font-weight:800; font-size:18px; margin-bottom:4px; }
+  .qr-box p { font-size:13px; color:var(--muted); margin-bottom:20px; }
+  #qrcode { display:flex; justify-content:center; margin-bottom:14px; }
+  #qrcode canvas, #qrcode img { border-radius:10px; }
+  .qr-hint { font-size:11px; color:rgba(43,63,240,.6); font-weight:600; word-break:break-all; }
+
+  footer { background:var(--navy); padding:36px 6%; text-align:center; }
+  .foot-logo { font-family:'Nunito',sans-serif; font-weight:900; font-size:22px; color:#fff; margin-bottom:6px; }
+  .foot-sub { color:rgba(255,255,255,.35); font-size:13px; }
+
+  @media(max-width:768px){
+    .hero{grid-template-columns:1fr;}
+    .hero-visual{height:280px;}
+    .phone{width:108px;} .phone.center{width:122px;}
+    .phone-inner{height:240px;padding:10px 8px;}
+    .features-grid{grid-template-columns:1fr;}
+    .qr-section{grid-template-columns:1fr;}
+    .stat{flex:1 1 50%;}
+    .nav-links{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <div class="logo-icon">✈️</div>
+    <span>Locally</span>
+  </div>
+  <div class="nav-links">
+    <a href="#">Home</a><a href="#">Explore</a><a href="#">Deals</a><a href="#">About</a>
+  </div>
+  <a href="#qr" class="nav-cta">Get the App</a>
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="hero-badge"><div class="dot"></div> Student Travel App</div>
+    <h1>Explore More.<br><em>Spend Less.</em></h1>
+    <p class="hero-sub">Locally connects students with local experiences, exclusive flight deals, and hidden gems — powered by AI recommendations and up to 50% student discounts.</p>
+    <div class="hero-btns">
+      <a href="#qr" class="btn-primary">📱 Scan & Explore</a>
+      <a href="#features" class="btn-ghost">Learn More</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="phone side">
+      <div class="phone-inner">
+        <div class="ph-topbar"><div class="ph-logo">Locally</div><div class="ph-bell"></div></div>
+        <div class="ph-search"></div>
+        <div class="ph-banner"><div class="ph-banner-t">Student Deals</div><div class="ph-banner-h">Up to 50% OFF</div></div>
+        <div class="ph-label">Categories</div>
+        <div class="ph-cats"><div class="ph-cat">✈️</div><div class="ph-cat">🏨</div><div class="ph-cat">🍴</div><div class="ph-cat">🏛️</div></div>
+        <div class="ph-label">Top Picks</div>
+        <div class="ph-cards">
+          <div class="ph-card"><div class="ph-card-bg"></div><div class="ph-badge">-30%</div><div class="ph-card-txt">Rome</div></div>
+          <div class="ph-card"><div class="ph-card-bg"></div><div class="ph-badge">-25%</div><div class="ph-card-txt">BCN</div></div>
+          <div class="ph-card"><div class="ph-card-bg"></div><div class="ph-badge">-20%</div><div class="ph-card-txt">LIS</div></div>
+        </div>
+        <div class="ph-tabs">
+          <div class="ph-tab active"><div class="ph-tab-icon">🏠</div><div class="ph-tab-label">Home</div></div>
+          <div class="ph-tab"><div class="ph-tab-icon">🔍</div><div class="ph-tab-label">Explore</div></div>
+          <div class="ph-tab"><div class="ph-tab-icon">🎫</div><div class="ph-tab-label">Deals</div></div>
+          <div class="ph-tab"><div class="ph-tab-icon">👤</div><div class="ph-tab-label">Profile</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phone center">
+      <div class="phone-inner">
+        <div class="ph-topbar"><div class="ph-logo">Explore</div></div>
+        <div class="ph-search"></div>
+        <div class="ph-cats" style="flex-wrap:wrap;gap:4px">
+          <div style="height:20px;border-radius:100px;padding:0 10px;background:var(--blue);display:flex;align-items:center;font-size:8px;color:#fff;font-weight:700">All</div>
+          <div style="height:20px;border-radius:100px;padding:0 8px;background:#e8ecff;display:flex;align-items:center;font-size:8px;color:var(--text);font-weight:600">Culture</div>
+          <div style="height:20px;border-radius:100px;padding:0 8px;background:#e8ecff;display:flex;align-items:center;font-size:8px;font-weight:600">Food</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;flex:1">
+          <div style="height:66px;border-radius:10px;background:linear-gradient(135deg,#ffecd2,#fcb69f);padding:8px;display:flex;flex-direction:column;justify-content:flex-end">
+            <div style="font-size:8px;font-weight:900;color:rgba(0,0,0,.6)">1. Heritage Routes</div>
+            <div style="font-size:7px;color:rgba(0,0,0,.4)">Rome · Berlin · Athens</div>
+          </div>
+          <div style="height:66px;border-radius:10px;background:linear-gradient(135deg,#a8edea,#fed6e3);padding:8px;display:flex;flex-direction:column;justify-content:flex-end">
+            <div style="font-size:8px;font-weight:900;color:rgba(0,0,0,.6)">2. Urban Vibes</div>
+            <div style="font-size:7px;color:rgba(0,0,0,.4)">Amsterdam · Barcelona</div>
+          </div>
+          <div style="height:66px;border-radius:10px;background:linear-gradient(135deg,#c0ffd6,#a0ffb3);padding:8px;display:flex;flex-direction:column;justify-content:flex-end">
+            <div style="font-size:8px;font-weight:900;color:rgba(0,0,0,.6)">3. Taste Europe</div>
+            <div style="font-size:7px;color:rgba(0,0,0,.4)">Milan · Lisbon</div>
+          </div>
+        </div>
+        <div class="ph-tabs">
+          <div class="ph-tab"><div class="ph-tab-icon">🏠</div><div class="ph-tab-label">Home</div></div>
+          <div class="ph-tab active"><div class="ph-tab-icon">🔍</div><div class="ph-tab-label">Explore</div></div>
+          <div class="ph-tab"><div class="ph-tab-icon">🎫</div><div class="ph-tab-label">Deals</div></div>
+          <div class="ph-tab"><div class="ph-tab-icon">👤</div><div class="ph-tab-label">Profile</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phone side">
+      <div class="phone-inner">
+        <div class="ph-topbar"><div class="ph-logo">Deals</div></div>
+        <div style="height:58px;border-radius:10px;background:var(--grad);padding:8px;display:flex;flex-direction:column;justify-content:center">
+          <div style="font-size:8px;color:rgba(255,255,255,.7);font-weight:600">Deal of the Week</div>
+          <div style="font-size:11px;color:#fff;font-weight:900">02:16:45:12</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:5px;flex:1">
+          <div style="height:34px;border-radius:8px;background:#f5f5f5;display:flex;align-items:center;padding:0 8px;justify-content:space-between"><div style="font-size:8px;font-weight:700">Colosseum Tour</div><div style="font-size:8px;font-weight:800;color:#f5576c">-30%</div></div>
+          <div style="height:34px;border-radius:8px;background:#f5f5f5;display:flex;align-items:center;padding:0 8px;justify-content:space-between"><div style="font-size:8px;font-weight:700">Amsterdam Cruise</div><div style="font-size:8px;font-weight:800;color:#f5576c">-26%</div></div>
+          <div style="height:34px;border-radius:8px;background:#f5f5f5;display:flex;align-items:center;padding:0 8px;justify-content:space-between"><div style="font-size:8px;font-weight:700">Lisbon Food Walk</div><div style="font-size:8px;font-weight:800;color:#f5576c">-20%</div></div>
+          <div style="height:34px;border-radius:8px;background:#f5f5f5;display:flex;align-items:center;padding:0 8px;justify-content:space-between"><div style="font-size:8px;font-weight:700">Salzburg Day Trip</div><div style="font-size:8px;font-weight:800;color:#f5576c">-30%</div></div>
+        </div>
+        <div class="ph-tabs">
+          <div class="ph-tab"><div class="ph-tab-icon">🏠</div><div class="ph-tab-label">Home</div></div>
+          <div class="ph-tab"><div class="ph-tab-icon">🔍</div><div class="ph-tab-label">Explore</div></div>
+          <div class="ph-tab active"><div class="ph-tab-icon">🎫</div><div class="ph-tab-label">Deals</div></div>
+          <div class="ph-tab"><div class="ph-tab-icon">👤</div><div class="ph-tab-label">Profile</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stats-inner">
+    <div class="stat"><div class="stat-num">50K+</div><div class="stat-label">Student Users</div></div>
+    <div class="stat"><div class="stat-num">120+</div><div class="stat-label">Cities Covered</div></div>
+    <div class="stat"><div class="stat-num">50%</div><div class="stat-label">Max Discount</div></div>
+    <div class="stat"><div class="stat-num">4.8★</div><div class="stat-label">App Rating</div></div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="section-tag">Why Locally?</div>
+  <h2 class="section-h">Everything a student traveller needs</h2>
+  <div class="features-grid">
+    <div class="feat-card"><div class="feat-icon">✈️</div><h3>Student Flight Deals</h3><p>Exclusive fares on 500+ airlines with verified student pricing — compare and book in seconds.</p></div>
+    <div class="feat-card"><div class="feat-icon">🗺️</div><h3>Local Experiences</h3><p>Heritage routes, food tours, art scenes, and nature escapes curated by locals for students.</p></div>
+    <div class="feat-card"><div class="feat-icon">🤖</div><h3>AI Recommendations</h3><p>Smart suggestions based on your budget, interests, and travel style — powered by machine learning.</p></div>
+    <div class="feat-card"><div class="feat-icon">🎫</div><h3>Student Verified</h3><p>One-tap student verification unlocks exclusive deals across flights, hotels, and experiences.</p></div>
+    <div class="feat-card"><div class="feat-icon">👥</div><h3>Community & Friends</h3><p>Travel with friends, share reviews, and discover places through your student network.</p></div>
+    <div class="feat-card"><div class="feat-icon">⚡</div><h3>Deal of the Week</h3><p>Flash deals refreshed weekly — up to 50% off on curated experiences before they sell out.</p></div>
+  </div>
+</section>
+
+<section class="screens-section">
+  <div class="screens-inner">
+    <div class="section-tag" style="color:rgba(255,255,255,.4)">App Preview</div>
+    <h2>The app that travels with you</h2>
+    <p>From flight search to local guides — everything in one clean interface.</p>
+    <div class="screens-row">
+      <div class="sc-card sc-home"><div class="sc-body"><div class="sc-title">Home</div><div class="sc-bar"></div><div class="sc-big"></div><div class="sc-row"><div class="sc-chip"></div><div class="sc-chip"></div><div class="sc-chip"></div></div><div class="sc-med"></div><div class="sc-sm"></div><div class="sc-sm"></div></div><div class="sc-label">HOME</div></div>
+      <div class="sc-card sc-explore"><div class="sc-body"><div class="sc-title">Explore</div><div class="sc-bar"></div><div class="sc-row"><div class="sc-chip"></div><div class="sc-chip"></div><div class="sc-chip"></div></div><div class="sc-big"></div><div class="sc-med"></div><div class="sc-sm"></div></div><div class="sc-label">EXPLORE</div></div>
+      <div class="sc-card sc-deals"><div class="sc-body"><div class="sc-title">Deals</div><div class="sc-big"></div><div class="sc-row"><div class="sc-chip"></div><div class="sc-chip"></div></div><div class="sc-med"></div><div class="sc-sm"></div><div class="sc-sm"></div></div><div class="sc-label">DEALS</div></div>
+      <div class="sc-card sc-flights"><div class="sc-body"><div class="sc-title">Flights</div><div class="sc-bar"></div><div class="sc-big"></div><div class="sc-med"></div><div class="sc-sm"></div><div class="sc-sm"></div></div><div class="sc-label">FLIGHTS</div></div>
+      <div class="sc-card sc-profile"><div class="sc-body"><div class="sc-title">Profile</div><div class="sc-bar"></div><div class="sc-big"></div><div class="sc-sm"></div><div class="sc-sm"></div><div class="sc-sm"></div></div><div class="sc-label">PROFILE</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="qr-section" id="qr">
+  <div class="qr-text">
+    <div class="section-tag">Download</div>
+    <h2>Get Locally on your phone</h2>
+    <p>Scan the QR code to open this page on any phone — perfect for sharing with your pitch audience instantly.</p>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div> Open your phone camera</div>
+      <div class="step"><div class="step-num">2</div> Point at the QR code</div>
+      <div class="step"><div class="step-num">3</div> Tap the link to open</div>
+    </div>
+  </div>
+  <div class="qr-box">
+    <h3>📱 Scan to Open</h3>
+    <p>Opens this Locally demo page</p>
+    <div id="qrcode"></div>
+    <div class="qr-hint" id="qr-url"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-logo">Locally ✈️</div>
+  <div class="foot-sub">Explore more. Spend less. — Built for students.</div>
+</footer>
+
+<script>
+  const url = window.location.href;
+  document.getElementById('qr-url').textContent = url;
+  new QRCode(document.getElementById("qrcode"), {
+    text: url, width: 200, height: 200,
+    colorDark: "#2B3FF0", colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.H
+  });
+</script>
+</body>
+</html>
