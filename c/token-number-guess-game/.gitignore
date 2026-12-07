@@ -1,0 +1,9 @@
+cmake-build-*/
+build-*/
+CMakeFiles/
+CMakeCache.txt
+Makefile
+*.o
+*.out
+*.exe
+.idea/
